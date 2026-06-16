@@ -1,0 +1,15 @@
+target/
+.classpath
+.project
+.settings/
+.DS_Store
+*.class
+*.jar
+*.log
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+*.iml
+node_modules/
