@@ -1,0 +1,13 @@
+FROM eclipse-temurin:21-jdk
+
+WORKDIR /workspace
+
+RUN apt-get update && apt-get install -y maven && rm -rf /var/lib/apt/lists/*
+
+ENV MAVEN_OPTS="-Xmx512m"
+ENV QUARKUS_MODE=dev
+ENV JAVA_TOOL_OPTIONS="-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=0.0.0.0:5005"
+
+EXPOSE 8080 5005
+
+ENTRYPOINT ["mvn", "quarkus:dev", "-Dquarkus.http.host=0.0.0.0"]
